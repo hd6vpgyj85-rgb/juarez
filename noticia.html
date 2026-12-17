@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Noticia — Noticias Juárez</title>
+<style>
+  :root {
+    --rojo: #d6001c;
+    --negro: #0d0d0d;
+    --gris-oscuro: #1a1a1a;
+    --gris-claro: #f4f4f4;
+    --blanco: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--gris-claro);
+    color: var(--negro);
+    line-height: 1.5;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  header {
+    background: var(--negro);
+    color: var(--blanco);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+  }
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--rojo); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.75rem;
+  }
+  nav a {
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--rojo); }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--blanco);
+    font-size: 1.6rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 700px) {
+    .menu-toggle { display: block; }
+    nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--negro);
+      display: none;
+      flex-direction: column;
+    }
+    nav.open { display: flex; }
+    nav ul {
+      flex-direction: column;
+      gap: 0;
+      padding: 0.5rem 1.25rem 1.25rem;
+    }
+    nav li { padding: 0.6rem 0; border-bottom: 1px solid #262626; }
+  }
+
+  .article-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--rojo);
+    margin-bottom: 1.5rem;
+  }
+
+  .card-tag {
+    color: var(--rojo);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .article-title {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  .article-meta {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 1.5rem;
+  }
+
+  .article-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 1.75rem;
+    background: var(--gris-oscuro);
+  }
+
+  .article-body p {
+    font-size: 1.05rem;
+    margin-bottom: 1.1rem;
+    color: #222;
+  }
+
+  .share-box {
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid #ddd;
+  }
+  .share-box h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.9rem;
+  }
+  .share-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid #ccc;
+    background: var(--blanco);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .share-btn:hover { border-color: var(--rojo); color: var(--rojo); }
+  .share-btn.copied { background: var(--rojo); color: var(--blanco); border-color: var(--rojo); }
+
+  .not-found {
+    text-align: center;
+    padding: 5rem 1.25rem;
+  }
+  .not-found h1 { font-size: 1.8rem; margin-bottom: 1rem; }
+  .not-found a { color: var(--rojo); font-weight: 700; }
+
+  footer {
+    background: var(--negro);
+    color: #ccc;
+    text-align: center;
+    padding: 2rem 1.25rem;
+    font-size: 0.85rem;
+  }
+  footer .logo { color: var(--blanco); margin-bottom: 0.5rem; }
+  footer small { opacity: 0.6; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">NOTICIAS <span>JUÁREZ</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="index.html#noticias">Noticias</a></li>
+        <li><a href="index.html#facebook">Facebook</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div id="articleRoot"></div>
+
+<footer>
+  <div class="logo">NOTICIAS JUÁREZ</div>
+  <p>Cobertura informativa de Ciudad Juárez y la región.</p>
+  <small>© 2026 Noticias Juárez. Todos los derechos reservados. (Sitio de ejemplo en construcción)</small>
+</footer>
+
+<script src="noticias-data.js"></script>
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+
+  function getId() {
+    const params = new URLSearchParams(location.search);
+    if (params.get('id')) return params.get('id');
+    const parts = location.pathname.split('/').filter(Boolean);
+    return parts[parts.length - 1];
+  }
+
+  const id = Number(getId());
+  const noticia = NOTICIAS.find(n => n.id === id);
+  const root = document.getElementById('articleRoot');
+
+  if (!noticia) {
+    root.innerHTML = `
+      <div class="not-found">
+        <h1>Noticia no encontrada</h1>
+        <p><a href="index.html">← Volver al inicio</a></p>
+      </div>
+    `;
+  } else {
+    document.title = noticia.titulo + ' — Noticias Juárez';
+    const shareUrl = `${location.origin}/n/${noticia.id}`;
+
+    root.innerHTML = `
+      <div class="article-wrap">
+        <a href="index.html#noticias" class="back-link">← Volver a noticias</a>
+        <span class="card-tag">${noticia.categoria}</span>
+        <h1 class="article-title">${noticia.titulo}</h1>
+        <div class="article-meta">${noticia.fecha} · ${noticia.autor}</div>
+        <div class="article-img"><img src="${noticia.imagen}" alt="${noticia.titulo}"></div>
+        <div class="article-body">
+          ${noticia.cuerpo.map(p => `<p>${p}</p>`).join('')}
+        </div>
+        <div class="share-box">
+          <h2>Compartir esta noticia</h2>
+          <div class="share-buttons">
+            <button class="share-btn" id="copyBtn">🔗 Copiar enlace</button>
+            <a class="share-btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(noticia.titulo + ' ' + shareUrl)}">💬 WhatsApp</a>
+            <a class="share-btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}">📘 Facebook</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('copyBtn').addEventListener('click', async (e) => {
+      await navigator.clipboard.writeText(shareUrl);
+      e.target.textContent = '✅ Enlace copiado';
+      e.target.classList.add('copied');
+      setTimeout(() => {
+        e.target.textContent = '🔗 Copiar enlace';
+        e.target.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>

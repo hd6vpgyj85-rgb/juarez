@@ -129,6 +129,14 @@
     margin-bottom: 0.5rem;
   }
   .hero p { font-size: 1rem; opacity: 0.85; max-width: 600px; }
+  .hero-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-weight: 700;
+    color: var(--blanco);
+    border-bottom: 2px solid var(--rojo);
+    padding-bottom: 2px;
+  }
 
   /* Contenedor general */
   .container {
@@ -189,6 +197,8 @@
     color: #999;
     margin-top: 0.9rem;
   }
+
+  .card-link { display: block; }
 
   /* Facebook */
   .facebook-section {
@@ -347,74 +357,13 @@
     <span class="badge">Destacado</span>
     <h1>Título de ejemplo para la noticia principal del día</h1>
     <p>Aquí va un resumen breve de la noticia destacada. Este espacio se actualizará con contenido real cuando tengamos el logo, nombre definitivo y paleta de colores del noticiero.</p>
+    <a href="n/1" class="hero-link">Leer noticia completa →</a>
   </div>
 </section>
 
 <section class="container" id="noticias">
   <h2 class="section-title">Últimas Noticias</h2>
-  <div class="news-grid">
-
-    <article class="card">
-      <div class="card-img"><img src="https://picsum.photos/seed/jz1/500/320" alt="Noticia 1"></div>
-      <div class="card-body">
-        <span class="card-tag">Local</span>
-        <h3>Ejemplo de titular de noticia local</h3>
-        <p>Texto de ejemplo describiendo brevemente el contenido de esta noticia de muestra.</p>
-        <div class="card-meta">Hace 2 horas · Redacción</div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-img"><img src="https://picsum.photos/seed/jz2/500/320" alt="Noticia 2"></div>
-      <div class="card-body">
-        <span class="card-tag">Seguridad</span>
-        <h3>Ejemplo de titular sobre seguridad pública</h3>
-        <p>Texto de ejemplo describiendo brevemente el contenido de esta noticia de muestra.</p>
-        <div class="card-meta">Hace 4 horas · Redacción</div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-img"><img src="https://picsum.photos/seed/jz3/500/320" alt="Noticia 3"></div>
-      <div class="card-body">
-        <span class="card-tag">Deportes</span>
-        <h3>Ejemplo de titular deportivo de la región</h3>
-        <p>Texto de ejemplo describiendo brevemente el contenido de esta noticia de muestra.</p>
-        <div class="card-meta">Hace 6 horas · Redacción</div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-img"><img src="https://picsum.photos/seed/jz4/500/320" alt="Noticia 4"></div>
-      <div class="card-body">
-        <span class="card-tag">Economía</span>
-        <h3>Ejemplo de titular sobre economía local</h3>
-        <p>Texto de ejemplo describiendo brevemente el contenido de esta noticia de muestra.</p>
-        <div class="card-meta">Hace 8 horas · Redacción</div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-img"><img src="https://picsum.photos/seed/jz5/500/320" alt="Noticia 5"></div>
-      <div class="card-body">
-        <span class="card-tag">Cultura</span>
-        <h3>Ejemplo de titular cultural de la ciudad</h3>
-        <p>Texto de ejemplo describiendo brevemente el contenido de esta noticia de muestra.</p>
-        <div class="card-meta">Hace 10 horas · Redacción</div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-img"><img src="https://picsum.photos/seed/jz6/500/320" alt="Noticia 6"></div>
-      <div class="card-body">
-        <span class="card-tag">Clima</span>
-        <h3>Ejemplo de titular sobre el clima regional</h3>
-        <p>Texto de ejemplo describiendo brevemente el contenido de esta noticia de muestra.</p>
-        <div class="card-meta">Hace 12 horas · Redacción</div>
-      </div>
-    </article>
-
-  </div>
+  <div class="news-grid" id="newsGrid"></div>
 </section>
 
 <section class="facebook-section" id="facebook">
@@ -481,8 +430,24 @@
 
 <script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v21.0"></script>
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script src="noticias-data.js"></script>
 
 <script>
+  const newsGrid = document.getElementById('newsGrid');
+  newsGrid.innerHTML = NOTICIAS.map(n => `
+    <a class="card-link" href="n/${n.id}">
+      <article class="card">
+        <div class="card-img"><img src="${n.imagen}" alt="${n.titulo}"></div>
+        <div class="card-body">
+          <span class="card-tag">${n.categoria}</span>
+          <h3>${n.titulo}</h3>
+          <p>${n.resumen}</p>
+          <div class="card-meta">${n.fecha} · ${n.autor}</div>
+        </div>
+      </article>
+    </a>
+  `).join('');
+
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
   menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
