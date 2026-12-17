@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noticias Juárez</title>
+<style>
+  :root {
+    --rojo: #d6001c;
+    --negro: #0d0d0d;
+    --gris-oscuro: #1a1a1a;
+    --gris-claro: #f4f4f4;
+    --blanco: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--gris-claro);
+    color: var(--negro);
+    line-height: 1.5;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Barra de última hora */
+  .ticker {
+    background: var(--rojo);
+    color: var(--blanco);
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .ticker-track {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ticker 28s linear infinite;
+  }
+  .ticker-track span { margin-right: 3rem; }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Header */
+  header {
+    background: var(--negro);
+    color: var(--blanco);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+  }
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--rojo); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.75rem;
+  }
+  nav a {
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--rojo); }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--blanco);
+    font-size: 1.6rem;
+    cursor: pointer;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    height: 60vh;
+    min-height: 380px;
+    color: var(--blanco);
+    background: var(--negro);
+  }
+  .hero img { filter: brightness(0.5); }
+  .hero-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2.5rem 1.25rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--rojo);
+    color: var(--blanco);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.3rem 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 800;
+    max-width: 750px;
+    margin-bottom: 0.5rem;
+  }
+  .hero p { font-size: 1rem; opacity: 0.85; max-width: 600px; }
+
+  /* Contenedor general */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-left: 5px solid var(--rojo);
+    padding-left: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  /* Grid de noticias */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.75rem;
+  }
+  .card {
+    background: var(--blanco);
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+  .card-img { height: 190px; }
+  .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+  .card-tag {
+    color: var(--rojo);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+  }
+  .card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .card p {
+    font-size: 0.9rem;
+    color: #555;
+    flex: 1;
+  }
+  .card-meta {
+    font-size: 0.78rem;
+    color: #999;
+    margin-top: 0.9rem;
+  }
+
+  /* Facebook */
+  .facebook-section {
+    background: var(--negro);
+    color: var(--blanco);
+  }
+  .facebook-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+    text-align: center;
+  }
+  .facebook-wrap .section-title {
+    border-left: none;
+    padding-left: 0;
+    display: inline-block;
+    color: var(--blanco);
+  }
+  .fb-embed-box {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+
+  /* Contacto */
+  .contact-section { background: var(--blanco); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .contact-info h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+  .contact-info p { color: #555; margin-bottom: 1.5rem; }
+  .contact-info ul { list-style: none; }
+  .contact-info li {
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    display: flex;
+    gap: 0.6rem;
+  }
+  .contact-info li b { color: var(--rojo); }
+
+  form { display: flex; flex-direction: column; gap: 1rem; }
+  label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  input, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: var(--gris-claro);
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--rojo);
+  }
+  textarea { resize: vertical; min-height: 120px; }
+
+  .btn-submit {
+    background: var(--rojo);
+    color: var(--blanco);
+    border: none;
+    padding: 0.9rem;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-submit:hover { background: #a80016; }
+
+  .form-status {
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: none;
+  }
+  .form-status.ok { display: block; color: #1a7a1a; }
+  .form-status.err { display: block; color: var(--rojo); }
+
+  /* Footer */
+  footer {
+    background: var(--negro);
+    color: #ccc;
+    text-align: center;
+    padding: 2rem 1.25rem;
+    font-size: 0.85rem;
+  }
+  footer .logo { color: var(--blanco); margin-bottom: 0.5rem; }
+  footer small { opacity: 0.6; }
+
+  /* Mobile */
+  @media (max-width: 800px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 700px) {
+    .menu-toggle { display: block; }
+    nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--negro);
+      display: none;
+      flex-direction: column;
+    }
+    nav.open { display: flex; }
+    nav ul {
+      flex-direction: column;
+      gap: 0;
+      padding: 0.5rem 1.25rem 1.25rem;
+    }
+    nav li { padding: 0.6rem 0; border-bottom: 1px solid #262626; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>🔴 ÚLTIMA HORA: Este es un texto de ejemplo para la barra de noticias de último momento.</span>
+    <span>🔴 Reemplaza estos titulares por las noticias reales del noticiero.</span>
+    <span>🔴 La barra se desplaza automáticamente y es completamente editable.</span>
+  </div>
+</div>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="logo">NOTICIAS <span>JUÁREZ</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#noticias">Noticias</a></li>
+        <li><a href="#facebook">Facebook</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <img src="https://picsum.photos/seed/noticiajz/1600/900" alt="Noticia principal">
+  <div class="hero-content">
+    <span class="badge">Destacado</span>
+    <h1>Título de ejemplo para la noticia principal del día</h1>
+    <p>Aquí va un resumen breve de la noticia destacada. Este espacio se actualizará con contenido real cuando tengamos el logo, nombre definitivo y paleta de colores del noticiero.</p>
+  </div>
+</section>
+
+<section class="container" id="noticias">
+  <h2 class="section-title">Últimas Noticias</h2>
+  <div class="news-grid">
+
+    <article class="card">
+      <div class="card-img"><img src="https://picsum.photos/seed/jz1/500/320" alt="Noticia 1"></div>
+      <div class="card-body">
+        <span class="card-tag">Local</span>
+        <h3>Ejemplo de titular de noticia local</h3>
+        <p>Texto de ejemplo describiendo brevemente el contenido de esta noticia de muestra.</p>
+        <div class="card-meta">Hace 2 horas · Redacción</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img"><img src="https://picsum.photos/seed/jz2/500/320" alt="Noticia 2"></div>
+      <div class="card-body">
+        <span class="card-tag">Seguridad</span>
+        <h3>Ejemplo de titular sobre seguridad pública</h3>
+        <p>Texto de ejemplo describiendo brevemente el contenido de esta noticia de muestra.</p>
+        <div class="card-meta">Hace 4 horas · Redacción</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img"><img src="https://picsum.photos/seed/jz3/500/320" alt="Noticia 3"></div>
+      <div class="card-body">
+        <span class="card-tag">Deportes</span>
+        <h3>Ejemplo de titular deportivo de la región</h3>
+        <p>Texto de ejemplo describiendo brevemente el contenido de esta noticia de muestra.</p>
+        <div class="card-meta">Hace 6 horas · Redacción</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img"><img src="https://picsum.photos/seed/jz4/500/320" alt="Noticia 4"></div>
+      <div class="card-body">
+        <span class="card-tag">Economía</span>
+        <h3>Ejemplo de titular sobre economía local</h3>
+        <p>Texto de ejemplo describiendo brevemente el contenido de esta noticia de muestra.</p>
+        <div class="card-meta">Hace 8 horas · Redacción</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img"><img src="https://picsum.photos/seed/jz5/500/320" alt="Noticia 5"></div>
+      <div class="card-body">
+        <span class="card-tag">Cultura</span>
+        <h3>Ejemplo de titular cultural de la ciudad</h3>
+        <p>Texto de ejemplo describiendo brevemente el contenido de esta noticia de muestra.</p>
+        <div class="card-meta">Hace 10 horas · Redacción</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img"><img src="https://picsum.photos/seed/jz6/500/320" alt="Noticia 6"></div>
+      <div class="card-body">
+        <span class="card-tag">Clima</span>
+        <h3>Ejemplo de titular sobre el clima regional</h3>
+        <p>Texto de ejemplo describiendo brevemente el contenido de esta noticia de muestra.</p>
+        <div class="card-meta">Hace 12 horas · Redacción</div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="facebook-section" id="facebook">
+  <div class="facebook-wrap">
+    <h2 class="section-title">Síguenos en Facebook</h2>
+    <p style="opacity:0.75; max-width:600px; margin:0.5rem auto 0;">Este es el feed de ejemplo. Cuando tengamos el link real de la página de Facebook del noticiero, lo cambiamos aquí.</p>
+    <div class="fb-embed-box">
+      <div id="fb-root"></div>
+      <div class="fb-page"
+           data-href="https://www.facebook.com/metaforbusiness"
+           data-tabs="timeline"
+           data-width="500"
+           data-height="600"
+           data-small-header="false"
+           data-adapt-container-width="true"
+           data-hide-cover="false"
+           data-show-facepile="true">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container contact-section" id="contacto">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>Contáctanos</h2>
+      <p>¿Tienes una nota, denuncia o quieres anunciarte con nosotros? Escríbenos.</p>
+      <ul>
+        <li><b>Tel:</b> (656) 000-0000</li>
+        <li><b>Email:</b> contacto@noticiasjuarez.com</li>
+        <li><b>Ubicación:</b> Ciudad Juárez, Chihuahua</li>
+      </ul>
+    </div>
+
+    <div>
+      <form id="contactForm">
+        <div>
+          <label for="name">Nombre</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div>
+          <label for="email">Correo</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+          <label for="message">Mensaje</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <input type="hidden" name="access_key" value="TU_ACCESS_KEY_DE_WEB3FORMS">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="g-recaptcha" data-sitekey="TU_SITE_KEY_DE_RECAPTCHA" data-callback="onRecaptchaSuccess" data-size="invisible"></div>
+        <button type="submit" class="btn-submit">Enviar mensaje</button>
+        <p class="form-status" id="formStatus"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">NOTICIAS JUÁREZ</div>
+  <p>Cobertura informativa de Ciudad Juárez y la región.</p>
+  <small>© 2026 Noticias Juárez. Todos los derechos reservados. (Sitio de ejemplo en construcción)</small>
+</footer>
+
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v21.0"></script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+  mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => mainNav.classList.remove('open'));
+  });
+
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+
+  function onRecaptchaSuccess() {
+    form.requestSubmit();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (typeof grecaptcha !== 'undefined' && grecaptcha.getResponse().length === 0) {
+      grecaptcha.execute();
+      return;
+    }
+
+    status.className = 'form-status';
+    status.textContent = '';
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        status.textContent = 'Mensaje enviado con éxito.';
+        status.className = 'form-status ok';
+        form.reset();
+        if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
+      } else {
+        status.textContent = 'No se pudo enviar. Intenta de nuevo.';
+        status.className = 'form-status err';
+      }
+    } catch (err) {
+      status.textContent = 'Error de conexión. Intenta de nuevo.';
+      status.className = 'form-status err';
+    }
+  });
+</script>
+
+</body>
+</html>
